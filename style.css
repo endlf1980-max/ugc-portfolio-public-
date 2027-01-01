@@ -769,14 +769,19 @@ button, input, select, textarea {
 
 .reel__frame {
   position: relative;
-  aspect-ratio: 9 / 16;
+  aspect-ratio: 16 / 9;
   border-radius: 14px;
   overflow: hidden;
   background:
     radial-gradient(120% 70% at 50% 6%, #263c2f 0%, #17261d 48%, #0d1511 100%);
 }
 
-.reel__frame::before {
+/* 실제 영상이 들어온 카드에는 장식용 오버레이를 씌우지 않는다 */
+.reel__frame:has(.reel__media)::before {
+  display: none;
+}
+
+.reel__frame:not(:has(.reel__media))::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -844,15 +849,21 @@ button, input, select, textarea {
   font-variant-numeric: tabular-nums;
 }
 
-/* 실제 영상(.mp4)을 넣을 때 쓰는 스타일 */
+/* 실제 영상(.mp4)을 넣을 때 쓰는 스타일 — 프레임(16:9)과 영상 비율이 같아 왜곡·크롭 없이 꽉 찬다 */
 .reel__media,
 .reel__frame video,
 .reel__frame img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   border-radius: 14px;
   background: #0d1511;
+}
+
+.reel__frame video:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
 }
 
 .reel__body {

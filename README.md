@@ -12,7 +12,7 @@ ugc-portfolio/
 ├─ script.js             이메일 복사·토스트, 스무스 스크롤, 문의 메일 초안, 모바일 메뉴
 ├─ assets/
 │  ├─ ridge.webp         히어로 배경 (내배낭의 능선 일러스트에서 복사)
-│  └─ reels/             ← 실제 MP4·썸네일을 여기에 넣습니다 (.gitkeep만 있음)
+│  └─ reels/             실제 영상·썸네일 (reel-01~03 .mp4 / .jpg)
 └─ README.md             이 문서
 ```
 
@@ -49,27 +49,19 @@ ugc-portfolio/
 
 `twitter:image`도 같은 주소로 바꿔 주면 좋습니다.
 
-## 실제 샘플 영상 넣는 방법 (나중에)
+## 샘플 영상 (반영 완료)
 
-지금 각 샘플 카드에는 **"샘플 영상 업로드 예정"** 자리(9:16 점선 박스)가 있습니다.
-영상이 준비되면:
+각 샘플 카드에는 실제 필드에서 촬영한 16:9 가로형 영상이 들어가 있습니다. `assets/reels/` 안의 파일 6개:
 
-1. 파일을 `assets/reels/`에 넣습니다.
-   - `reel-01.mp4` + 썸네일 `reel-01.jpg` (감성 훅 15초)
-   - `reel-02.mp4` + `reel-02.jpg` (실사용 리뷰 20초)
-   - `reel-03.mp4` + `reel-03.jpg` (문제해결형 20초)
-   - 세로 9:16, H.264(MP4) 권장. 10~20MB 이하면 모바일에서도 가볍게 열립니다.
-2. `index.html`에서 해당 카드의 `<div class="reel__slot" ...> ... </div>` 블록을 지우고, 같은 자리에 아래를 넣습니다. (각 카드 위에 주석으로도 안내를 적어 두었습니다.)
+| 카드 | 영상 | 썸네일 | 내용 | 스펙 |
+|---|---|---|---|---|
+| Reel 01 | `reel-01.mp4` (8.3MB) | `reel-01.jpg` | 2026.12.24 선자령 설산 백패킹, 눈 능선 텐트촌 드론 항공샷 | 27.5초 · 1280×720 · 30fps · H.264 · 무음 |
+| Reel 02 | `reel-02.mp4` (5.8MB) | `reel-02.jpg` | 2026.11.13 설경 숲길, 배낭 하이커 트레일 팔로우 컷 | 15.3초 · 1280×720 · 29.97fps · H.264 · 무음 |
+| Reel 03 | `reel-03.mp4` (3.0MB) | `reel-03.jpg` | 2026.11.13 해안 일출 캠핑장, 등대·텐트촌 드론 항공샷 | 14.7초 · 1280×720 · 30fps · H.264 · 무음 |
 
-```html
-<video class="reel__media" controls muted playsinline preload="metadata" poster="assets/reels/reel-01.jpg">
-  <source src="assets/reels/reel-01.mp4" type="video/mp4">
-</video>
-```
-
-`style.css`에 `.reel__media` 스타일(9:16 프레임에 꽉 차게)을 이미 넣어 두었습니다.
-썸네일만 먼저 보여주고 싶다면 `<img class="reel__media" src="assets/reels/reel-01.jpg" alt="...">` 도 됩니다.
-카드의 `Reel 01` 배지·제목·컷 구성·추천 브랜드 글은 그대로 두고, 필요하면 문구만 고치면 됩니다.
+- 원본 DJI 영상은 1280×720 · 약 3Mbps · 5.4~10.5MB였고, 웹 스트리밍용으로 H.264(High, yuv420p, `+faststart`) CRF 23~27로 다시 인코딩했습니다. 원본 오디오는 3편 모두 무음(-91dB)이라 오디오 트랙은 제거했습니다.
+- 영상 교체 시 `index.html`의 해당 카드 `<video class="reel__media" ...>` 안 `poster`·`<source>` 경로만 바꾸면 됩니다. 카드 프레임(`.reel__frame`)은 16:9이며, 세로형 9:16 영상을 넣을 때는 `style.css`의 `.reel__frame` `aspect-ratio`를 `9 / 16`으로 되돌리고 `object-fit`을 `contain` 또는 `cover`로 맞추세요.
+- `Reel 01` 배지·제목·컷 구성·추천 브랜드 글은 실제 영상 내용에 맞춰 적혀 있습니다. 영상을 바꾸면 문구도 함께 고쳐 주세요.
 
 ## 다른 내용을 바꿀 때
 
