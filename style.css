@@ -411,8 +411,9 @@ button, input, select, textarea {
   position: absolute;
   inset: 0;
   z-index: -2;
-  background: url("assets/hero-real.webp") 50% 62% / cover no-repeat;
+  background: url("assets/hero-real.webp") 50% 60% / cover no-repeat;
   transform: scale(1.02);
+  filter: brightness(1.14) saturate(1.08) contrast(1.02);
 }
 
 .hero__scrim {
@@ -421,15 +422,16 @@ button, input, select, textarea {
   z-index: -1;
   background:
     linear-gradient(180deg,
-      rgba(15, 23, 19, 0.7) 0%,
-      rgba(15, 23, 19, 0.16) 26%,
-      rgba(15, 23, 19, 0.5) 54%,
-      rgba(15, 23, 19, 0.92) 84%,
+      rgba(15, 23, 19, 0.55) 0%,
+      rgba(15, 23, 19, 0.08) 22%,
+      rgba(15, 23, 19, 0.12) 48%,
+      rgba(15, 23, 19, 0.72) 82%,
       var(--ink) 100%),
     linear-gradient(90deg,
-      rgba(15, 23, 19, 0.82) 0%,
-      rgba(15, 23, 19, 0.36) 42%,
-      rgba(15, 23, 19, 0) 70%);
+      rgba(15, 23, 19, 0.9) 0%,
+      rgba(15, 23, 19, 0.6) 34%,
+      rgba(15, 23, 19, 0.14) 58%,
+      rgba(15, 23, 19, 0) 72%);
 }
 
 .hero__inner {
